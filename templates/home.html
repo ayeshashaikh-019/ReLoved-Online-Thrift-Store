@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}A second life for good style{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span></span> THE CONSCIOUS CLOSET</div><h1>Good style.<br><em>Second chances.</em></h1><p>Discover one-of-a-kind pre-loved pieces, give your wardrobe a refresh, and let great finds live another life.</p><div class="hero-actions"><a class="button button-dark" href="{{ url_for('shop') }}">Explore the edit <span>↗</span></a><a class="text-link" href="{{ url_for('sell') }}">Give your pieces a new home →</a></div><div class="hero-proof"><div class="proof-avatars"><span>✿</span><span>♡</span><span>✳</span></div><span>Little finds. Big feel-good energy.</span></div></div>
+<div class="hero-art"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=90" alt="Thoughtfully styled fashion pieces"></div><div class="floating-note"><span>THE RE-LOVE RULE</span><strong>Wear it.<br>Love it.<br>Pass it on.</strong><i>✳</i></div><div class="hero-stamp">STYLE<br>WITH<br>STORIES</div></div>
+</section>
+<section class="ticker"><span>✳ GOOD FINDS</span><span>♡ SECOND CHANCES</span><span>✳ CONSCIOUS CHOICES</span><span>♡ PERSONAL STYLE</span></section>
+<section class="section-pad">
+<div class="section-heading"><div><div class="eyebrow">FRESHLY FOUND</div><h2>Pieces with <em>personality.</em></h2></div><a class="text-link" href="{{ url_for('shop') }}">Shop all pieces ↗</a></div>
+{% include "_products.html" %}
+</section>
+<section class="sell-banner"><div class="sell-banner-icon">↗</div><div><div class="eyebrow">YOUR CLOSET, YOUR CALL</div><h2>Someone's next<br><em>favourite thing</em> is yours.</h2></div><a class="button button-light" href="{{ url_for('sell') }}">Sell a piece</a></section>
+{% endblock %}

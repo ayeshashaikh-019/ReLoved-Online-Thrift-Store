@@ -1,0 +1,15 @@
+<div class="product-grid">
+{% for product in products %}
+<article class="product-card">
+<a class="product-image" href="{{ url_for('product_detail', product_id=product.id) }}">
+<img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy">
+<span class="image-tag">{{ product.condition }}</span>
+</a>
+<div class="product-meta"><span>{{ product.category }}</span><span>♡ PRE-LOVED</span></div>
+<a class="product-title" href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.title }}</a>
+<div class="product-bottom"><strong>Rs. {{ "{:,.0f}".format(product.price) }}</strong><a href="{{ url_for('product_detail', product_id=product.id) }}">View piece ↗</a></div>
+</article>
+{% else %}
+<div class="empty-state"><div class="empty-icon">✳</div><h3>No pieces found</h3><p>Try another search or check back soon.</p><a class="button button-dark" href="{{ url_for('shop') }}">Explore all pieces</a></div>
+{% endfor %}
+</div>

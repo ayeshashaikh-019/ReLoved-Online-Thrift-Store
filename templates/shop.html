@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Shop the edit{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="eyebrow">THE GOOD STUFF</div><h1>Find your next <em>favourite.</em></h1><p>Every piece has a past. Make it part of yours.</p></section>
+<section class="section-pad shop-section">
+<form class="filter-bar" method="get" action="{{ url_for('shop') }}"><div class="search-field"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search pieces, styles, little treasures..."></div><select name="category"><option value="">All categories</option>{% for c in ['Clothing','Shoes','Accessories'] %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><select name="condition"><option value="">Any condition</option>{% for c in ['Like new','Very good','Good'] %}<option value="{{ c }}" {% if condition==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="button button-dark button-small">Find pieces</button></form>
+<div class="results-line"><span>{{ products|length }} pieces to fall for</span><span>ONE OF A KIND, ALWAYS</span></div>
+{% include "_products.html" %}
+</section>
+{% endblock %}
